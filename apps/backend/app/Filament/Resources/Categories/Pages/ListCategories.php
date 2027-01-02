@@ -11,6 +11,10 @@ class ListCategories extends ListRecords
 {
     protected static string $resource = CategoryResource::class;
 
+    protected static ?string $title = 'Kategori';
+
+    protected ?string $subheading = 'Atur struktur kategori yang tampil di toko.';
+
     protected function getHeaderActions(): array
     {
         return [

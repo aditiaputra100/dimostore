@@ -7,7 +7,6 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
-use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Filters\TrashedFilter;
@@ -27,8 +26,10 @@ class CategoriesTable
                 TextColumn::make('is_active')
                     ->badge()
                     ->label('Status')
-                    ->formatStateUsing(fn(bool $state) => $state ? 'Aktif' : 'Nonaktif'),
+                    ->color(fn ($state): string => $state ? 'success' : 'gray')
+                    ->formatStateUsing(fn (bool $state): string => $state ? 'Aktif' : 'Nonaktif'),
             ])
+            ->loadingSkeleton()
             ->filters([
                 TernaryFilter::make('is_active')
                     ->label('Status')
