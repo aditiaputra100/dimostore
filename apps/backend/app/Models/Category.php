@@ -33,6 +33,11 @@ class Category extends Model
         return $this->hasMany(Category::class, 'parent_id');
     }
 
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class, 'category_id');
+    }
+
     protected static function booted(): void
     {
         static::saving(function (Category $category): void {
